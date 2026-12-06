@@ -36,7 +36,18 @@ jobs:
     environment: STOCK_LIST
     # 添加超时限制，防止任务卡死
     timeout-minutes: ${{ fromJSON(vars.ANALYSIS_TIMEOUT_MINUTES || '30') }}
-    
+    env:
+       EMAIL_ADDR: ${{ secrets.EMAIL_ADDR }}
+       EMAIL_RECEIVER: ${{ secrets.EMAIL_RECEIVER }}
+       EMAIL_SMTP_HOST: ${{ secrets.EMAIL_SMTP_HOST }}
+       EMAIL_SMTP_PORT: ${{ secrets.EMAIL_SMTP_PORT }}
+       EMAIL_SMTP_PASS: ${{ secrets.EMAIL_SMTP_PASS }}
+       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+       OPENAI_BASE_URL: ${{ secrets.OPENAI_BASE_URL }}
+       OPENAI_MODEL: ${{ secrets.OPENAI_MODEL }}
+       TUSHARE_TOKEN: ${{ secrets.TUSHARE_TOKEN }}
+       DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+     
     steps:
       - name: 随机延迟（避免固定时间访问）
         run: sleep $((RANDOM % 60))  # 随机延迟0-60秒启动
